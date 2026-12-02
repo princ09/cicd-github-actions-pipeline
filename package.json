@@ -1,0 +1,1 @@
+{ "name": "cicd-github-actions-pipeline", "version": "1.0.0", "type": "module", "scripts": { "test": "node --test test/*.test.js", "start": "node src/app.js" }, "license": "MIT" }

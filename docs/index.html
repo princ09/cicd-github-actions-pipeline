@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CI/CD Pipeline</title><link rel="stylesheet" href="theme.css"></head><body>
+<header><h1>CI/CD with GitHub Actions</h1><span class="sub">A real pipeline running on this repository's own code.</span></header>
+<main><div class="panel"><h2>Pipeline</h2><pre>push / PR ──► test (Node 18, 20, 22 matrix, npm cache)
+              └─► docker build + container smoke test (/health)
+tag vX.Y.Z ──► tests ─► build &amp; push image to ghcr.io ─► GitHub Release with notes
+manual     ──► staging ─► production (environment approval gate)
+weekly     ──► Dependabot PRs for Actions and Docker base image</pre>
+<p><a href="https://github.com/princ09/cicd-github-actions-pipeline/actions">See live workflow runs</a> · <a href="https://github.com/princ09/cicd-github-actions-pipeline">Source</a></p></div></main></body></html>

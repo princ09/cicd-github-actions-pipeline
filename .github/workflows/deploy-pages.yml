@@ -1,0 +1,13 @@
+# Reusable-style manual deploy example: a gated production job using a GitHub "environment" (add required reviewers in repo settings).
+name: Promote to production
+on: { workflow_dispatch: { inputs: { version: { description: "Tag to deploy", required: true } } } }
+jobs:
+  staging:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps: [ { run: "echo Deploying ${{ inputs.version }} to staging && echo smoke tests would run here" } ]
+  production:
+    needs: staging
+    runs-on: ubuntu-latest
+    environment: production   # configure required reviewers = manual approval gate
+    steps: [ { run: "echo Deploying ${{ inputs.version }} to production (placeholder: no real target in this demo)" } ]
